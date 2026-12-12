@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterndeep — The Sunken Maze</title>
+<meta name="description" content="Lanterndeep: carry your lantern through five sunken mazes. Find the brass key, gather star shards, dodge the shades and reach the glowing way out — every run timed and counted.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #04080a radial-gradient(1200px 700px at 50% 38%, #10231c 0%, #04080a 70%);
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow: hidden;
+  }
+  #stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(255,233,163,.18), 0 0 90px rgba(80,200,150,.12);
+    cursor: crosshair;
+    background: #06120c;
+  }
+  #fallback {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+    color: #eaffef; font-size: 20px; text-align: center; padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Lanterndeep maze game"></canvas>
+</div>
+<div id="fallback">Lanterndeep needs JavaScript and a desktop browser.<br>Move with WASD or the arrow keys, or click a corridor to walk there.</div>
+<script>
+  window.addEventListener('error', function () {
+    if (!window.__lanterndeepReady) document.getElementById('fallback').style.display = 'flex';
+  });
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
